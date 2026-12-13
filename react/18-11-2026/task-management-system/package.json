@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.7",
     "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.23",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -1,6 +1,12 @@
+import dayjs from "dayjs";
 import { MdOutlineEdit, MdDeleteOutline } from "react-icons/md";
 
-const TaskList = ({ setOpenEditTask }) => {
+const TaskList = ({
+  setOpenEditTask,
+  setOpenConfirmPopup,
+  allTasks,
+  setSelectedTask,
+}) => {
   return (
     <section className="w-full p-2">
       <table className="w-full">
@@ -24,23 +30,41 @@ const TaskList = ({ setOpenEditTask }) => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td className=" p-2  text-gray-800">1</td>
-            <td className=" p-2  text-gray-800">Complete Project</td>
-            <td className=" p-2  text-gray-800">Low</td>
-            <td className=" p-2  text-gray-800">11-12-2026</td>
-            <td className=" p-2  text-gray-800 flex gap-2">
-              <button
-                className="w-8 h-8 flex justify-center items-center rounded-md cursor-pointer border border-gray-400"
-                onClick={() => setOpenEditTask(true)}
-              >
-                <MdOutlineEdit />
-              </button>
-              <button className="w-8 h-8 flex justify-center items-center rounded-md cursor-pointer border border-gray-400">
-                <MdDeleteOutline />
-              </button>
-            </td>
-          </tr>
+          {allTasks?.length ? (
+            allTasks?.map((ele, ind) => (
+              <tr key={ele?.id}>
+                <td className=" p-2  text-gray-800">{ind + 1}</td>
+                <td className=" p-2  text-gray-800">{ele?.title}</td>
+                <td className=" p-2  text-gray-800">{ele?.priority}</td>
+                <td className=" p-2  text-gray-800">
+                  {dayjs(ele?.createdAt).format("DD-MM-YYYY, hh:mm A")}
+                </td>
+                <td className=" p-2  text-gray-800 flex gap-2">
+                  <button
+                    className="w-8 h-8 flex justify-center items-center rounded-md cursor-pointer border border-gray-400"
+                    onClick={() => setOpenEditTask(true)}
+                  >
+                    <MdOutlineEdit />
+                  </button>
+                  <button
+                    onClick={() => {
+                      setSelectedTask(ele?.id);
+                      setOpenConfirmPopup(true);
+                    }}
+                    className="w-8 h-8 flex justify-center items-center rounded-md cursor-pointer border border-gray-400"
+                  >
+                    <MdDeleteOutline />
+                  </button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td align="center" colSpan={5}>
+                No task found
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </section>

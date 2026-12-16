@@ -6,6 +6,7 @@ const TaskList = ({
   setOpenConfirmPopup,
   allTasks,
   setSelectedTask,
+  setSelectedData,
 }) => {
   return (
     <section className="w-full p-2">
@@ -25,6 +26,9 @@ const TaskList = ({
               Created Date
             </th>
             <th align="left" className="p-2 bg-[#5925fa] text-white">
+              Updated Date
+            </th>
+            <th align="left" className="p-2 bg-[#5925fa] text-white">
               Action
             </th>
           </tr>
@@ -39,10 +43,16 @@ const TaskList = ({
                 <td className=" p-2  text-gray-800">
                   {dayjs(ele?.createdAt).format("DD-MM-YYYY, hh:mm A")}
                 </td>
+                <td className=" p-2  text-gray-800">
+                  {dayjs(ele?.updatedAt).format("DD-MM-YYYY, hh:mm A")}
+                </td>
                 <td className=" p-2  text-gray-800 flex gap-2">
                   <button
                     className="w-8 h-8 flex justify-center items-center rounded-md cursor-pointer border border-gray-400"
-                    onClick={() => setOpenEditTask(true)}
+                    onClick={() => {
+                      setSelectedData(ele);
+                      setOpenEditTask(true);
+                    }}
                   >
                     <MdOutlineEdit />
                   </button>

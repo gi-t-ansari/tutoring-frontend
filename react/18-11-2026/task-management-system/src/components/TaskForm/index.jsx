@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { IoCloseSharp } from "react-icons/io5";
 import { FILTER_OPTIONS } from "../../constants";
 import Select from "react-select";
@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import dayjs from "dayjs";
-import { addTask } from "../../api/api";
+import { addTask, updateTask } from "../../api/api";
 
 const schema = yup.object({
   title: yup
@@ -16,7 +16,14 @@ const schema = yup.object({
     .max(100, "Title must be min 100 characters"),
 });
 
-const TaskForm = ({ open, setOpen, title, setAllTasks }) => {
+const TaskForm = ({
+  open,
+  setOpen,
+  title,
+  setAllTasks,
+  selectedData,
+  setSelectedData,
+}) => {
   const [getPriority, setGetPriority] = useState("");
 
   const {
@@ -25,6 +32,7 @@ const TaskForm = ({ open, setOpen, title, setAllTasks }) => {
     reset,
     watch,
     formState: { errors },
+    setValue,
   } = useForm({
     resolver: yupResolver(schema),
   });
@@ -35,11 +43,27 @@ const TaskForm = ({ open, setOpen, title, setAllTasks }) => {
       priority: getPriority,
       createdOn: dayjs().format("DD-MM-YYYY"),
     });
-    addTask({ ...data, priority: getPriority }, setAllTasks);
+    if (selectedData) {
+      updateTask(
+        selectedData?.id,
+        { ...data, priority: getPriority },
+        setAllTasks,
+      );
+    } else {
+      addTask({ ...data, priority: getPriority }, setAllTasks);
+    }
+
     setOpen(false);
     reset();
     setGetPriority("");
   };
+
+  useEffect(() => {
+    if (selectedData) {
+      setValue("title", selectedData?.title);
+      setGetPriority(selectedData?.priority);
+    }
+  }, [selectedData]);
 
   return (
     <div
@@ -90,12 +114,28 @@ const TaskForm = ({ open, setOpen, title, setAllTasks }) => {
                 options={FILTER_OPTIONS}
                 placeholder="Filter tasks"
                 onChange={(value) => setGetPriority(value?.value)}
+                value={
+                  getPriority
+                    ? FILTER_OPTIONS.find((ele) => ele.value === getPriority)
+                    : FILTER_OPTIONS.find(
+                        (ele) => ele.value === selectedData?.priority,
+                      )
+                }
                 isClearable
               />
             </div>
           </div>
           <div className="flex gap-2">
-            <button className="flex-1 font-semibold border border-gray-400 rounded-md  cursor-pointer">
+            <button
+              type="reset"
+              onClick={() => {
+                setOpen(false);
+                reset();
+                setGetPriority("");
+                setSelectedData(null);
+              }}
+              className="flex-1 font-semibold border border-gray-400 rounded-md  cursor-pointer"
+            >
               Cancel
             </button>
             <button

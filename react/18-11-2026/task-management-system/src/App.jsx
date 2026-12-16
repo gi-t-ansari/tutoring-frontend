@@ -11,6 +11,7 @@ function App() {
   const [openEditTask, setOpenEditTask] = useState(false);
   const [openConfirmPopup, setOpenConfirmPopup] = useState(false);
   const [selectedTask, setSelectedTask] = useState("");
+  const [selectedData, setSelectedData] = useState(null);
   const [allTasks, setAllTasks] = useState([]);
 
   useEffect(() => {
@@ -26,6 +27,7 @@ function App() {
         setOpenConfirmPopup={setOpenConfirmPopup}
         allTasks={allTasks}
         setSelectedTask={setSelectedTask}
+        setSelectedData={setSelectedData}
       />
       <TaskForm
         open={openAddTask}
@@ -38,6 +40,8 @@ function App() {
         setOpen={setOpenEditTask}
         title={"Edit Task"}
         setAllTasks={setAllTasks}
+        selectedData={selectedData}
+        setSelectedData={setSelectedData}
       />
       <ConfirmationPopup
         isOpen={openConfirmPopup}

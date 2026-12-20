@@ -9,6 +9,7 @@ import {
   Profile,
   SignIn,
   SignUp,
+  Terms,
   Wallet,
 } from "./pages";
 
